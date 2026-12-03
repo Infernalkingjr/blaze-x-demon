@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XBlazeLord_YT vs _demon_x</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070c;--panel:#0f0f18;--line:#22222f;--ink:#eef1f6;--mute:#8a8ea0;
+  --blaze:#4ddde6;--demon:#ff2a1f;
+  --head:'Russo One',system-ui,sans-serif;--body:'Chakra Petch',system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:inherit}
+img{display:block;image-rendering:pixelated}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blaze);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,7,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+.logo{font:24px var(--head);text-decoration:none;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--blaze)}.logo b{font-weight:400;color:var(--demon)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 14px;font-weight:600;color:var(--mute);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:.2s}
+.links a:hover{color:var(--bg);background:var(--ink)}
+
+/* hero: split versus screen */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(88vh,820px);overflow:hidden;border-bottom:1px solid var(--line)}
+.side{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:40px;overflow:hidden}
+.side.b{background:radial-gradient(60% 55% at 50% 55%,rgba(77,221,230,.35),transparent 70%),linear-gradient(160deg,#062a30,#07070c 70%)}
+.side.d{background:radial-gradient(60% 55% at 50% 55%,rgba(255,42,31,.45),transparent 70%),linear-gradient(200deg,#3a0603,#07070c 70%)}
+.side::before{content:"";position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(var(--c) 1px,transparent 1px),linear-gradient(90deg,var(--c) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(transparent,#000 60%)}
+.side.b{--c:var(--blaze)}.side.d{--c:var(--demon)}
+.side img{position:relative;height:min(74vh,660px);width:auto;animation:bob 4s ease-in-out infinite}
+.side.b img{filter:drop-shadow(0 0 28px rgba(77,221,230,.55))}
+.side.d img{filter:drop-shadow(0 0 30px rgba(255,42,31,.8)) drop-shadow(0 0 2px #ff6a5f);animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.tag{position:absolute;bottom:28px;z-index:2;font:clamp(22px,3.6vw,46px)/1 var(--head);text-shadow:0 0 18px var(--g),0 2px 0 #000}
+.side.b .tag{left:max(4vw,16px);--g:var(--blaze)}
+.side.d .tag{right:max(4vw,16px);--g:var(--demon);text-align:right}
+.tag small{display:block;font:600 13px var(--body);letter-spacing:.08em;color:var(--mute);text-shadow:none;margin-top:8px}
+.vs{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) skewX(-8deg);z-index:3;
+  font:clamp(64px,11vw,150px)/1 var(--head);color:var(--ink);
+  text-shadow:-5px 0 0 var(--blaze),5px 0 0 var(--demon),0 0 40px rgba(255,255,255,.35);animation:glitch 3.5s infinite steps(1)}
+@keyframes glitch{0%,92%,100%{text-shadow:-5px 0 0 var(--blaze),5px 0 0 var(--demon),0 0 40px rgba(255,255,255,.35)}
+  94%{text-shadow:7px 2px 0 var(--blaze),-7px -2px 0 var(--demon)}96%{text-shadow:-9px -1px 0 var(--blaze),9px 1px 0 var(--demon)}}
+.slash{position:absolute;top:-10%;bottom:-10%;left:50%;width:6px;background:linear-gradient(var(--blaze),#fff,var(--demon));transform:skewX(-8deg);z-index:2;box-shadow:0 0 24px #fff}
+
+/* section headings */
+.sec{padding:clamp(48px,7vw,96px) 0}
+.kick{font-weight:600;color:var(--mute);margin:0 0 8px}
+h2{font:clamp(32px,5vw,52px)/1.05 var(--head);margin:0 0 32px;text-wrap:balance}
+
+/* player cards */
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{--c:var(--blaze);position:relative;background:var(--panel);padding:2px;
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));
+  background:linear-gradient(135deg,var(--c),transparent 40%,transparent 60%,var(--c));transition:transform .25s}
+.card.d{--c:var(--demon)}
+.card:hover{transform:translateY(-6px)}
+.in{background:var(--panel);clip-path:inherit;padding:28px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;height:100%}
+.av{width:120px;height:120px;border:2px solid var(--c);box-shadow:0 0 22px var(--c);background:#000}
+.av img{width:100%;height:100%}
+.card h3{font:clamp(22px,2.6vw,30px)/1.1 var(--head);margin:0 0 6px;color:var(--c);text-shadow:0 0 14px var(--c);overflow-wrap:anywhere}
+.role{margin:0 0 18px;color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.btns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;border:0;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:var(--c);color:#05050a;transition:filter .2s}
+.btn.ghost{background:#1b1b27;color:var(--ink)}
+.btn:hover{filter:brightness(1.2)}
+.bio{grid-column:1/-1;margin:0;color:#c9ccd6;border-left:3px solid var(--c);padding-left:14px}
+
+/* skin showcase */
+.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.stage{position:relative;height:420px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;perspective:900px}
+.stage::after{content:"";position:absolute;bottom:0;left:15%;right:15%;height:40px;background:radial-gradient(closest-side,var(--c),transparent);opacity:.6}
+.stage img{height:88%;width:auto;position:relative;z-index:1;transform-style:preserve-3d;transition:transform .15s}
+.stage span{position:absolute;top:16px;left:18px;font-weight:600;color:var(--c);z-index:2}
+.stage.b{--c:var(--blaze)}.stage.d{--c:var(--demon)}
+.hint{color:var(--mute);font-size:14px;margin:14px 0 0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font:18px var(--head);color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:600;padding:12px 20px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .side{min-height:420px}
+  .side img{height:360px}
+  .side.d .tag{right:auto;left:max(4vw,16px);text-align:left}
+  .slash{display:none}
+  .vs{top:420px;font-size:72px}
+  .roster,.show{grid-template-columns:1fr}
+  .in{grid-template-columns:80px minmax(0,1fr);padding:22px}
+  .av{width:80px;height:80px}
+  .stage{height:340px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>BLAZE</i> x <b>DEMON</b></a>
+    <div class="links"><a href="#players">Players</a><a href="#skins">Skins</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="side b">
+    <img src="img/blaze-body.png" alt="XBlazeLord_YT skin: cyan hoodie, dark hair, grey jeans" width="600" height="1441">
+    <div class="tag">XBlazeLord_YT<small>PLAYER 1</small></div>
+  </div>
+  <div class="side d">
+    <img src="img/_demon_x-body.png" alt="_demon_x skin: all black with glowing red eyes" width="600" height="1441">
+    <div class="tag">_demon_x<small>PLAYER 2</small></div>
+  </div>
+  <div class="slash" aria-hidden="true"></div>
+  <div class="vs" aria-hidden="true">VS</div>
+</header>
+
+<main>
+  <section class="sec" id="players">
+    <div class="wrap">
+      <p class="kick">// the duo</p>
+      <h2>Two players. One server.</h2>
+      <div class="roster">
+        <article class="card">
+          <div class="in">
+            <div class="av"><img src="img/blaze-head.png" alt="XBlazeLord_YT head" width="128" height="128"></div>
+            <div>
+              <h3>XBlazeLord_YT</h3>
+              <p class="role">Player 1 · Java Edition</p>
+              <dl>
+                <dt>UUID</dt><dd>4c92f2ab-3e88-4989-9c7c-7850d6eacc88</dd>
+                <dt>Skin</dt><dd>Cyan hoodie, messy dark hair</dd>
+              </dl>
+            </div>
+            <p class="bio">Write a few lines about XBlazeLord_YT here: how he plays, his best builds, his favourite servers.</p>
+            <div class="btns">
+              <button class="btn cp" data-v="XBlazeLord_YT">Copy name</button>
+              <a class="btn ghost" href="https://namemc.com/profile/XBlazeLord_YT">NameMC</a>
+            </div>
+          </div>
+        </article>
+        <article class="card d">
+          <div class="in">
+            <div class="av"><img src="img/_demon_x-head.png" alt="_demon_x head" width="128" height="128"></div>
+            <div>
+              <h3>_demon_x</h3>
+              <p class="role">Player 2 · Java Edition</p>
+              <dl>
+                <dt>UUID</dt><dd>1e709ff1-792d-40ac-9239-7f551142b229</dd>
+                <dt>Skin</dt><dd>Pitch black, red eyes and stripes</dd>
+              </dl>
+            </div>
+            <p class="bio">Write a few lines about _demon_x here: how he plays, his best builds, his favourite servers.</p>
+            <div class="btns">
+              <button class="btn cp" data-v="_demon_x">Copy name</button>
+              <a class="btn ghost" href="https://namemc.com/profile/_demon_x">NameMC</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skins" style="padding-top:0">
+    <div class="wrap">
+      <p class="kick">// skin check</p>
+      <h2>The fits.</h2>
+      <div class="show">
+        <div class="stage b"><span>XBlazeLord_YT</span><img src="img/blaze-body.png" alt="XBlazeLord_YT full skin" width="600" height="1441"></div>
+        <div class="stage d"><span>_demon_x</span><img src="img/_demon_x-body.png" alt="_demon_x full skin" width="600" height="1441"></div>
+      </div>
+      <p class="hint">Move your mouse over a skin to tilt it.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>BLAZE x DEMON</b>
+    <span>Skins from Mojang profiles. Not affiliated with Mojang or Microsoft.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const toast=document.getElementById('toast');let t;
+  const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('on'),1500)};
+  document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.v);show('Copied '+b.dataset.v)}catch(e){show(b.dataset.v)}
+  }));
+  document.querySelectorAll('.stage').forEach(s=>{
+    const img=s.querySelector('img');
+    s.addEventListener('mousemove',e=>{
+      const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      img.style.transform=`rotateY(${x*30}deg) rotateX(${-y*12}deg)`;
+    });
+    s.addEventListener('mouseleave',()=>img.style.transform='');
+  });
+}
+</script>
+</body>
+</html>
